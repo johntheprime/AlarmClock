@@ -150,6 +150,21 @@ class SettingsFragment : PreferenceFragmentCompat() {
       summary = entries[indexOfValue]
     }
 
+    bindListPreference(Prefs.KEY_QUICK_ALARM_MINUTES_1, prefs.quickAlarmMinutes1) { minutes ->
+      val indexOfValue = findIndexOfValue(minutes.toString())
+      summary = entries[indexOfValue]
+    }
+
+    bindListPreference(Prefs.KEY_QUICK_ALARM_MINUTES_2, prefs.quickAlarmMinutes2) { minutes ->
+      val indexOfValue = findIndexOfValue(minutes.toString())
+      summary = entries[indexOfValue]
+    }
+
+    bindListPreference(Prefs.KEY_QUICK_ALARM_MINUTES_3, prefs.quickAlarmMinutes3) { minutes ->
+      val indexOfValue = findIndexOfValue(minutes.toString())
+      summary = entries[indexOfValue]
+    }
+
     bindListPreference(Prefs.KEY_PREALARM_DURATION, prefs.preAlarmDuration) { newValue ->
       summary =
           when (newValue) {

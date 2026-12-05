@@ -37,6 +37,7 @@ import io.reactivex.annotations.NonNull;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.disposables.Disposables;
 import io.reactivex.functions.Cancellable;
+import java.util.Calendar;
 
 /** Dialog to set alarm time. */
 public class TimePickerDialogFragment extends DialogFragment {
@@ -79,15 +80,67 @@ public class TimePickerDialogFragment extends DialogFragment {
             dismiss();
           }
         });
+
     mPicker = (TimePicker) v.findViewById(R.id.time_picker);
     disposable = mPicker.setSetButton(set);
+
+    // Quick time buttons
+    Button quickButton1 = (Button) v.findViewById(R.id.quick_time_button_1);
+    Button quickButton2 = (Button) v.findViewById(R.id.quick_time_button_2);
+    Button quickButton3 = (Button) v.findViewById(R.id.quick_time_button_3);
+
+    // Get configured quick minutes from prefs
+    com.better.alarm.data.Prefs prefs =
+        InjectKt.javaInject(com.better.alarm.data.Prefs.class);
+    java.util.List<Integer> quickMinutes = prefs.quickAlarmMinutes();
+
+    // Set quick button texts
+    String format = v.getContext().getResources().getString(R.string.quick_time_button_format);
+    if (quickMinutes.size() > 0) {
+      quickButton1.setText(String.format(format, quickMinutes.get(0)));
+    }
+    if (quickMinutes.size() > 1) {
+      quickButton2.setText(String.format(format, quickMinutes.get(1)));
+    }
+    if (quickMinutes.size() > 2) {
+      quickButton3.setText(String.format(format, quickMinutes.get(2)));
+    }
+
+    // Set click listeners for quick time buttons
+    quickButton1.setOnClickListener(
+        new View.OnClickListener() {
+          @Override
+          public void onClick(View view) {
+            PickedTime picked = pickQuickTime(prefs, quickMinutes.get(0));
+            emitAndDismiss(picked);
+          }
+        });
+
+    quickButton2.setOnClickListener(
+        new View.OnClickListener() {
+          @Override
+          public void onClick(View view) {
+            PickedTime picked = pickQuickTime(prefs, quickMinutes.get(1));
+            emitAndDismiss(picked);
+          }
+        });
+
+    quickButton3.setOnClickListener(
+        new View.OnClickListener() {
+          @Override
+          public void onClick(View view) {
+            PickedTime picked = pickQuickTime(prefs, quickMinutes.get(2));
+            emitAndDismiss(picked);
+          }
+        });
+
     set.setOnClickListener(
         new View.OnClickListener() {
           @Override
           public void onClick(View view) {
             PickedTime picked = new PickedTime(mPicker.getHours(), mPicker.getMinutes());
             if (emitter != null) {
-              emitter.onSuccess(Optional.<PickedTime>of(picked));
+              emitter.onSuccess(Optional.of(picked));
             }
             dismiss();
           }
@@ -105,6 +158,20 @@ public class TimePickerDialogFragment extends DialogFragment {
     if (emitter != null) {
       emitter.onSuccess(Optional.<PickedTime>absent());
     }
+  }
+
+  private PickedTime pickQuickTime(
+      com.better.alarm.data.Prefs prefs, int minutesOffset) {
+    Calendar cal = Calendar.getInstance();
+    cal.add(Calendar.MINUTE, minutesOffset);
+    return new PickedTime(cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+  }
+
+  private void emitAndDismiss(PickedTime picked) {
+    if (emitter != null) {
+      emitter.onSuccess(Optional.of(picked));
+    }
+    dismiss();
   }
 
   private void setEmitter(SingleEmitter<Optional<PickedTime>> emitter) {

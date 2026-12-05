@@ -25,6 +25,9 @@ private constructor(
     val vibrate: RxDataStore<Boolean>,
     val skipDuration: RxDataStore<Int>,
     val longClickDismiss: RxDataStore<Boolean>,
+    val quickAlarmMinutes1: RxDataStore<Int>,
+    val quickAlarmMinutes2: RxDataStore<Int>,
+    val quickAlarmMinutes3: RxDataStore<Int>,
     val simpleAlarmTimeSetting: RxDataStore<Boolean>,
     val theme: RxDataStore<String>,
     val defaultRingtone: RxDataStore<String>,
@@ -55,6 +58,13 @@ private constructor(
     return simpleAlarmTimeSetting.observe()
   }
 
+  fun quickAlarmMinutes(): List<Int> {
+    val minutes1 = quickAlarmMinutes1.value
+    val minutes2 = quickAlarmMinutes2.value
+    val minutes3 = quickAlarmMinutes3.value
+    return listOf(minutes1, minutes2, minutes3)
+  }
+
   companion object {
 
     @JvmStatic
@@ -70,6 +80,9 @@ private constructor(
             vibrate = factory.booleanDataStore(KEY_VIBRATE, true),
             skipDuration = factory.intStringDataStore(KEY_SKIP_DURATION, 30),
             longClickDismiss = factory.booleanDataStore(KEY_LONGCLICK_DISMISS, true),
+            quickAlarmMinutes1 = factory.intStringDataStore(KEY_QUICK_ALARM_MINUTES_1, 10),
+            quickAlarmMinutes2 = factory.intStringDataStore(KEY_QUICK_ALARM_MINUTES_2, 20),
+            quickAlarmMinutes3 = factory.intStringDataStore(KEY_QUICK_ALARM_MINUTES_3, 30),
             simpleAlarmTimeSetting = factory.booleanDataStore(KEY_SIMPLE_ALARM_TIME_SETTING, false),
             theme = factory.stringDataStore(KEY_THEME, "deusex"),
             defaultRingtone =
@@ -86,6 +99,9 @@ private constructor(
     const val KEY_PREALARM_DURATION = "prealarm_duration"
     const val KEY_FADE_IN_TIME_SEC = "fade_in_time_sec"
     const val KEY_LONGCLICK_DISMISS = "longclick_dismiss_key"
+    const val KEY_QUICK_ALARM_MINUTES_1 = "quick_alarm_minutes_1"
+    const val KEY_QUICK_ALARM_MINUTES_2 = "quick_alarm_minutes_2"
+    const val KEY_QUICK_ALARM_MINUTES_3 = "quick_alarm_minutes_3"
     const val KEY_SIMPLE_ALARM_TIME_SETTING = "simple_alarm_time_setting"
     const val MAX_PREALARM_VOLUME = 10
     const val KEY_PREALARM_VOLUME = "key_prealarm_volume"

@@ -66,6 +66,30 @@
     <string name="longclick_dismiss_summary">Hold the dismiss button to dismiss the alarm</string>
     <string name="simple_alarm_time_setting_title">Simple alarm time setting</string>
     <string name="simple_alarm_time_setting_summary">When creating a new alarm, set the time and save it immediately, without further confirmation of other alarm settings</string>
+    <string name="quick_alarm_minutes_title">Quick alarm minutes</string>
+    <string name="quick_alarm_minutes_summary">Choose 3 common quick time selections shown in the time picker</string>
+    <string name="quick_alarm_minutes_1_title">Quick time 1</string>
+    <string name="quick_alarm_minutes_2_title">Quick time 2</string>
+    <string name="quick_alarm_minutes_3_title">Quick time 3</string>
+    <string-array name="quick_alarm_minutes_entries">
+        <item>5 minutes</item>
+        <item>10 minutes</item>
+        <item>15 minutes</item>
+        <item>20 minutes</item>
+        <item>30 minutes</item>
+        <item>45 minutes</item>
+        <item>60 minutes</item>
+    </string-array>
+    <string-array name="quick_alarm_minutes_values" tools:ignore="MissingTranslation">
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+    </string-array>
+    <string name="quick_time_button_format" tools:ignore="MissingTranslation">+%d min</string>
     <string name="fade_in_time_sec_title" tools:ignore="MissingTranslation">Fade-in duration</string>
     <string-array name="fade_in_time_sec_entries">
         <item>Off</item>

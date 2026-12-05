@@ -65,6 +65,30 @@
     <string name="longclick_dismiss_summary">长按取消按钮来取消闹钟</string>
     <string name="simple_alarm_time_setting_title">简易闹钟时间设置</string>
     <string name="simple_alarm_time_setting_summary">创建闹钟时，只设置时间并立即保存，无需再次确认其他闹钟设置</string>
+    <string name="quick_alarm_minutes_title">常用分钟数</string>
+    <string name="quick_alarm_minutes_summary">在时间选择器中显示的3个常用快速时间选项</string>
+    <string name="quick_alarm_minutes_1_title">快速时间1</string>
+    <string name="quick_alarm_minutes_2_title">快速时间2</string>
+    <string name="quick_alarm_minutes_3_title">快速时间3</string>
+    <string-array name="quick_alarm_minutes_entries">
+        <item>5 分钟</item>
+        <item>10 分钟</item>
+        <item>15 分钟</item>
+        <item>20 分钟</item>
+        <item>30 分钟</item>
+        <item>45 分钟</item>
+        <item>60 分钟</item>
+    </string-array>
+    <string-array name="quick_alarm_minutes_values" tools:ignore="MissingTranslation">
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>30</item>
+        <item>45</item>
+        <item>60</item>
+    </string-array>
+    <string name="quick_time_button_format" tools:ignore="MissingTranslation">+%d 分</string>
     <string name="fade_in_time_sec_title">渐入时长</string>
     <string-array name="fade_in_time_sec_entries">
         <item>关闭</item>
