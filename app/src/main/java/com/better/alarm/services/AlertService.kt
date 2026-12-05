@@ -1,6 +1,8 @@
 package com.better.alarm.services
 
 import android.app.Notification
+import android.content.Context
+import android.content.Intent
 import com.better.alarm.BuildConfig
 import com.better.alarm.data.Alarmtone
 import com.better.alarm.data.Prefs
@@ -10,6 +12,7 @@ import com.better.alarm.notifications.NotificationsPlugin
 import com.better.alarm.platform.Wakelocks
 import com.better.alarm.platform.isOreo
 import com.better.alarm.receivers.Intents
+import com.better.alarm.ui.alert.AlarmAlertFullScreen
 import com.better.alarm.util.modify
 import com.better.alarm.util.requireValue
 import com.better.alarm.util.subscribeIn
@@ -68,6 +71,8 @@ sealed class Event {
 }
 
 interface EnclosingService {
+  val context: Context
+
   fun handleUnwantedEvent()
 
   fun stopSelf()
@@ -135,7 +140,13 @@ class AlertService(
 
     return if (stateValid(event)) {
       when (event) {
-        is Event.AlarmEvent -> soundAlarm(event.id, Type.NORMAL)
+        is Event.AlarmEvent -> {
+          // Also try to start AlarmAlertFullScreen directly as fallback
+          // when notification-based full-screen intent doesn't work.
+          startAlarmAlertActivity(event.id)
+          soundAlarm(event.id, Type.NORMAL)
+          true
+        }
         is Event.PrealarmEvent -> soundAlarm(event.id, Type.PREALARM)
         is Event.MuteEvent -> wantedVolume.onNext(TargetVolume.MUTED)
         is Event.DemuteEvent -> wantedVolume.onNext(TargetVolume.FADED_IN_FAST)
@@ -152,6 +163,13 @@ class AlertService(
       enclosing.handleUnwantedEvent()
       false
     }
+  }
+
+  private fun startAlarmAlertActivity(id: Int) {
+    val intent = Intent(enclosing.context, AlarmAlertFullScreen::class.java)
+    intent.putExtra(Intents.EXTRA_ID, id)
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    enclosing.context.startActivity(intent)
   }
 
   private fun stateValid(event: Event): Boolean {

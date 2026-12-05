@@ -156,36 +156,37 @@ class AlertServiceWrapper : Service() {
                   })
               modules(
                   module {
-                    factory<EnclosingService> {
-                      class EnclosingServiceIR : EnclosingService {
-                        override fun handleUnwantedEvent() {
-                          logger("SERVICE").warning { "handleUnwantedEvent()" }
-                          oreo {
-                            val notification =
-                                notificationBuilder(CHANNEL_ID) {
-                                  setContentTitle("Background")
-                                  setContentText("Background")
-                                  setSmallIcon(R.drawable.stat_notify_alarm)
-                                  setOngoing(true)
-                                }
-                            this@AlertServiceWrapper.startForeground(42, notification)
+                        factory<EnclosingService> {
+                          class EnclosingServiceIR(private val service: Context) : EnclosingService {
+                            override val context: Context = service
+                            override fun handleUnwantedEvent() {
+                              logger("SERVICE").warning { "handleUnwantedEvent()" }
+                              oreo {
+                                val notification =
+                                    notificationBuilder(CHANNEL_ID) {
+                                      setContentTitle("Background")
+                                      setContentText("Background")
+                                      setSmallIcon(R.drawable.stat_notify_alarm)
+                                      setOngoing(true)
+                                    }
+                                this@AlertServiceWrapper.startForeground(42, notification)
+                              }
+                              this@AlertServiceWrapper.stopSelf()
+                            }
+
+                            override fun startForeground(id: Int, notification: Notification) {
+                              logger("SERVICE").debug { "startForeground!!! $id, $notification" }
+                              this@AlertServiceWrapper.startForeground(id, notification)
+                            }
+
+                            override fun stopSelf() {
+                              logger("SERVICE").warning { "stopSelf()" }
+                              this@AlertServiceWrapper.stopSelf()
+                            }
                           }
-                          this@AlertServiceWrapper.stopSelf()
-                        }
 
-                        override fun startForeground(id: Int, notification: Notification) {
-                          logger("SERVICE").debug { "startForeground!!! $id, $notification" }
-                          this@AlertServiceWrapper.startForeground(id, notification)
+                          EnclosingServiceIR(this@AlertServiceWrapper)
                         }
-
-                        override fun stopSelf() {
-                          logger("SERVICE").warning { "stopSelf()" }
-                          this@AlertServiceWrapper.stopSelf()
-                        }
-                      }
-
-                      EnclosingServiceIR()
-                    }
                   })
             }
             .koin

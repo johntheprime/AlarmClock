@@ -147,11 +147,16 @@ class AlarmDetailsFragment : Fragment() {
   }
 
   private fun onCreateBottomView() {
-    fragmentView.findViewById<View>(R.id.details_activity_button_save).setOnClickListener {
-      saveAlarm()
-    }
-    fragmentView.findViewById<View>(R.id.details_activity_button_revert).setOnClickListener {
-      revert()
+    val simpleAlarmSetting = prefs.simpleAlarmTimeSettingEnabled()
+    val saveButton = fragmentView.findViewById<View>(R.id.details_activity_button_save)
+    val revertButton = fragmentView.findViewById<View>(R.id.details_activity_button_revert)
+
+    if (simpleAlarmSetting) {
+      saveButton.visibility = View.GONE
+      revertButton.visibility = View.GONE
+    } else {
+      saveButton.setOnClickListener { saveAlarm() }
+      revertButton.setOnClickListener { revert() }
     }
   }
 

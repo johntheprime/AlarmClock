@@ -63,6 +63,8 @@
     <string name="dialog_bugreport_hint">描述你要投诉的问题</string>
     <string name="longclick_dismiss_title">长按取消</string>
     <string name="longclick_dismiss_summary">长按取消按钮来取消闹钟</string>
+    <string name="simple_alarm_time_setting_title">简易闹钟时间设置</string>
+    <string name="simple_alarm_time_setting_summary">创建闹钟时，只设置时间并立即保存，无需再次确认其他闹钟设置</string>
     <string name="fade_in_time_sec_title">渐入时长</string>
     <string-array name="fade_in_time_sec_entries">
         <item>关闭</item>
