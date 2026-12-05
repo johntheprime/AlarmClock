@@ -64,7 +64,7 @@
             app:iconSpaceReserved="false" />
 
         <androidx.preference.CheckBoxPreference
-            android:defaultValue="true"
+            android:defaultValue="false"
             android:key="longclick_dismiss_key"
             android:summary="@string/longclick_dismiss_summary"
             android:title="@string/longclick_dismiss_title"
@@ -127,7 +127,8 @@
     </androidx.preference.PreferenceCategory>
 
     <androidx.preference.PreferenceCategory
-        android:title="@string/preference_category_durations"
+        android:title="@string/quick_alarm_minutes_title"
+        android:key="preference_category_quick_alarm"
         app:iconSpaceReserved="false">
         <androidx.preference.ListPreference
             android:defaultValue="10"
