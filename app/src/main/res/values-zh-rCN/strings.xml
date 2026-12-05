@@ -178,6 +178,7 @@
        \n\n支持本App:         
        \n· <a href="https://play.google.com/store/apps/details?id=com.premium.alarm">购买高级版</a>
    </string>
+    <string name="about_version_format">版本 %s</string>
     <string name="dialog_bugreport_faq"><b>常见问题和修复方法</b>
         \n\n<font color="#FF0000">如果App突然不能正常工作</font>, 很有可能是安卓系统把应用缓存弄坏了. 所有应用都有可能时不时发生这个问题. <b>请清理缓存 (应用信息 -> 存储 -> 清理缓存) 或者重装App来解决这个问题.</b>
 

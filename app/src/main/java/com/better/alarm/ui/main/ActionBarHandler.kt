@@ -122,6 +122,14 @@ class ActionBarHandler(
                   setText(R.string.dialog_about_content)
                   movementMethod = LinkMovementMethod.getInstance()
                 }
+                findViewById<TextView>(R.id.dialog_about_version).run {
+                  setText(
+                      activity.getString(
+                          R.string.about_version_format,
+                          activity.packageManager.getPackageInfo(activity.packageName, 0).versionName
+                      )
+                  )
+                }
               })
           setPositiveButton(android.R.string.ok) { _, _ -> }
         }

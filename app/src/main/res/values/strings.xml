@@ -193,6 +193,7 @@
        \n\nIf you wish to support us:
        \n· <a href="https://play.google.com/store/apps/details?id=com.premium.alarm">Install our premium version!</a>
    </string>
+    <string name="about_version_format">Version %s</string>
     <string name="dialog_bugreport_faq"><b>Common issues and how to fix them</b>
        \n\n<font color="#FF0000">If there is no sound</font>, please check your device sound settings, and make sure alarms are enabled in "Do not disturb" mode.
 
