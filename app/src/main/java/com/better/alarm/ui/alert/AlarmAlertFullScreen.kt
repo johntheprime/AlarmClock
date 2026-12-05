@@ -21,6 +21,7 @@ import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
@@ -93,6 +94,20 @@ class AlarmAlertFullScreen : FragmentActivity() {
             }
             .take(1)
             .subscribe { finish() }
+  }
+
+  override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+    return when {
+      keyCode == KeyEvent.KEYCODE_VOLUME_DOWN -> {
+        dismiss()
+        true
+      }
+      keyCode == KeyEvent.KEYCODE_VOLUME_UP && isSnoozeEnabled -> {
+        mAlarm?.snooze()
+        true
+      }
+      else -> super.onKeyDown(keyCode, event)
+    }
   }
 
   /**
