@@ -79,8 +79,8 @@ android {
   compileSdk = 33
   buildFeatures { buildConfig = true }
   defaultConfig {
-    versionCode = 31601
-    versionName = "3.16.01"
+    versionCode = 31602
+    versionName = "3.16.02"
     applicationId = "com.better.alarm"
     minSdk = 21
     targetSdk = 33
