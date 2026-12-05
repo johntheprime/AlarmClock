@@ -69,6 +69,13 @@
             android:summary="@string/longclick_dismiss_summary"
             android:title="@string/longclick_dismiss_title"
             app:iconSpaceReserved="false" />
+
+        <androidx.preference.CheckBoxPreference
+            android:defaultValue="false"
+            android:key="simple_alarm_time_setting"
+            android:summary="@string/simple_alarm_time_setting_summary"
+            android:title="@string/simple_alarm_time_setting_title"
+            app:iconSpaceReserved="false" />
     </androidx.preference.PreferenceCategory>
     <androidx.preference.PreferenceCategory
         android:title="@string/preference_category_durations"

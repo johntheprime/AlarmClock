@@ -411,6 +411,9 @@ class AlarmDetailsFragment : Fragment() {
                   value.copy(
                       hour = picked.get().hour, minutes = picked.get().minute, isEnabled = true)
                 }
+                if (prefs.simpleAlarmTimeSettingEnabled() && editor.value?.isNew == true) {
+                  saveAlarm()
+                }
               }
             }
   }

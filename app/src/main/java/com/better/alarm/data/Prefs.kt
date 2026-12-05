@@ -25,6 +25,7 @@ private constructor(
     val vibrate: RxDataStore<Boolean>,
     val skipDuration: RxDataStore<Int>,
     val longClickDismiss: RxDataStore<Boolean>,
+    val simpleAlarmTimeSetting: RxDataStore<Boolean>,
     val theme: RxDataStore<String>,
     val defaultRingtone: RxDataStore<String>,
 ) {
@@ -46,25 +47,34 @@ private constructor(
     return Alarmtone.fromString(defaultRingtone.value)
   }
 
+  fun simpleAlarmTimeSettingEnabled(): Boolean {
+    return simpleAlarmTimeSetting().take(1).blockingFirst()
+  }
+
+  fun simpleAlarmTimeSetting(): Observable<Boolean> {
+    return simpleAlarmTimeSetting.observe()
+  }
+
   companion object {
 
     @JvmStatic
     fun create(is24HourFormat: Single<Boolean>, factory: PrimitiveDataStoreFactory): Prefs {
-      return Prefs(
-          is24HourFormat = is24HourFormat,
-          preAlarmDuration = factory.intStringDataStore(KEY_PREALARM_DURATION, 30),
-          preAlarmVolume = factory.intDataStore(KEY_PREALARM_VOLUME, 5),
-          snoozeDuration = factory.intStringDataStore(KEY_ALARM_SNOOZE, 10),
-          listRowLayout = factory.stringDataStore(LIST_ROW_LAYOUT, LIST_ROW_LAYOUT_BOLD),
-          autoSilence = factory.intStringDataStore(KEY_AUTO_SILENCE, 10),
-          fadeInTimeInSeconds = factory.intStringDataStore(KEY_FADE_IN_TIME_SEC, 30),
-          vibrate = factory.booleanDataStore(KEY_VIBRATE, true),
-          skipDuration = factory.intStringDataStore(KEY_SKIP_DURATION, 30),
-          longClickDismiss = factory.booleanDataStore(KEY_LONGCLICK_DISMISS, true),
-          theme = factory.stringDataStore(KEY_THEME, "deusex"),
-          defaultRingtone =
-              factory.stringDataStore(KEY_DEFAULT_RINGTONE, Alarmtone.SystemDefault.asString()),
-      )
+        return Prefs(
+            is24HourFormat = is24HourFormat,
+            preAlarmDuration = factory.intStringDataStore(KEY_PREALARM_DURATION, 30),
+            preAlarmVolume = factory.intDataStore(KEY_PREALARM_VOLUME, 5),
+            snoozeDuration = factory.intStringDataStore(KEY_ALARM_SNOOZE, 10),
+            listRowLayout = factory.stringDataStore(LIST_ROW_LAYOUT, LIST_ROW_LAYOUT_BOLD),
+            autoSilence = factory.intStringDataStore(KEY_AUTO_SILENCE, 10),
+            fadeInTimeInSeconds = factory.intStringDataStore(KEY_FADE_IN_TIME_SEC, 30),
+            vibrate = factory.booleanDataStore(KEY_VIBRATE, true),
+            skipDuration = factory.intStringDataStore(KEY_SKIP_DURATION, 30),
+            longClickDismiss = factory.booleanDataStore(KEY_LONGCLICK_DISMISS, true),
+            simpleAlarmTimeSetting = factory.booleanDataStore(KEY_SIMPLE_ALARM_TIME_SETTING, false),
+            theme = factory.stringDataStore(KEY_THEME, "deusex"),
+            defaultRingtone =
+                factory.stringDataStore(KEY_DEFAULT_RINGTONE, Alarmtone.SystemDefault.asString()),
+        )
     }
 
     const val KEY_THEME = "ui_theme"
@@ -76,6 +86,7 @@ private constructor(
     const val KEY_PREALARM_DURATION = "prealarm_duration"
     const val KEY_FADE_IN_TIME_SEC = "fade_in_time_sec"
     const val KEY_LONGCLICK_DISMISS = "longclick_dismiss_key"
+    const val KEY_SIMPLE_ALARM_TIME_SETTING = "simple_alarm_time_setting"
     const val MAX_PREALARM_VOLUME = 10
     const val KEY_PREALARM_VOLUME = "key_prealarm_volume"
     const val KEY_VOLUME_PREFERENCE = "volume_preference"

@@ -64,6 +64,8 @@
     <string name="dialog_bugreport_hint">Describe your complaint here</string>
     <string name="longclick_dismiss_title">Longclick dismiss</string>
     <string name="longclick_dismiss_summary">Hold the dismiss button to dismiss the alarm</string>
+    <string name="simple_alarm_time_setting_title">Simple alarm time setting</string>
+    <string name="simple_alarm_time_setting_summary">When creating a new alarm, set the time and save it immediately, without further confirmation of other alarm settings</string>
     <string name="fade_in_time_sec_title" tools:ignore="MissingTranslation">Fade-in duration</string>
     <string-array name="fade_in_time_sec_entries">
         <item>Off</item>
