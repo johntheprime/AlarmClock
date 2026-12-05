@@ -79,7 +79,7 @@ private constructor(
             fadeInTimeInSeconds = factory.intStringDataStore(KEY_FADE_IN_TIME_SEC, 30),
             vibrate = factory.booleanDataStore(KEY_VIBRATE, true),
             skipDuration = factory.intStringDataStore(KEY_SKIP_DURATION, 30),
-            longClickDismiss = factory.booleanDataStore(KEY_LONGCLICK_DISMISS, true),
+            longClickDismiss = factory.booleanDataStore(KEY_LONGCLICK_DISMISS, false),
             quickAlarmMinutes1 = factory.intStringDataStore(KEY_QUICK_ALARM_MINUTES_1, 10),
             quickAlarmMinutes2 = factory.intStringDataStore(KEY_QUICK_ALARM_MINUTES_2, 20),
             quickAlarmMinutes3 = factory.intStringDataStore(KEY_QUICK_ALARM_MINUTES_3, 30),

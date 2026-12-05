@@ -163,8 +163,15 @@ class AlarmAlertFullScreen : FragmentActivity() {
       }
     }
     findViewById<Button>(R.id.alert_button_dismiss).run {
-      setOnClickListener {
-        dismiss()
+      if (sp.longClickDismiss.value) {
+        setOnLongClickListener {
+          dismiss()
+          true
+        }
+      } else {
+        setOnClickListener {
+          dismiss()
+        }
       }
     }
 
