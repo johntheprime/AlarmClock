@@ -79,8 +79,12 @@
         <item>30 minutes</item>
         <item>45 minutes</item>
         <item>60 minutes</item>
+        <item>1 hour 15 minutes</item>
+        <item>1 hour 30 minutes</item>
+        <item>2 hours</item>
+        <item>3 hours</item>
     </string-array>
-    <string-array name="quick_alarm_minutes_values" tools:ignore="MissingTranslation">
+    <string-array name="quick_alarm_minutes_values">
         <item>5</item>
         <item>10</item>
         <item>15</item>
@@ -88,6 +92,10 @@
         <item>30</item>
         <item>45</item>
         <item>60</item>
+        <item>75</item>
+        <item>90</item>
+        <item>120</item>
+        <item>180</item>
     </string-array>
     <string name="quick_time_button_format" tools:ignore="MissingTranslation">+%d min</string>
     <string name="fade_in_time_sec_title" tools:ignore="MissingTranslation">Fade-in duration</string>
