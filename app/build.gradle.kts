@@ -77,6 +77,7 @@ val acraEmail =
 @Suppress("UnstableApiUsage")
 android {
   compileSdk = 33
+  buildFeatures { buildConfig = true }
   defaultConfig {
     versionCode = 31601
     versionName = "3.16.01"
@@ -99,8 +100,8 @@ android {
   }
   buildTypes {
     getByName("debug") {
-      enableUnitTestCoverage = true
-      enableAndroidTestCoverage = true
+      enableUnitTestCoverage = false
+      enableAndroidTestCoverage = false
       applicationIdSuffix = ".debug"
       buildConfigField("String", "ACRA_EMAIL", "\"$acraEmail\"")
     }
