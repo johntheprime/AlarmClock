@@ -13,3 +13,4 @@
 
 .gradle
 /secrets/
+/app/secrets/
